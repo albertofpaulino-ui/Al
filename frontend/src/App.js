@@ -502,6 +502,225 @@ const HeroSection = () => {
   );
 };
 
+// Trusted By Section (Social Proof - Enterprise Logos)
+const TrustedBySection = () => {
+  const logos = [
+    { name: 'Deutsche Bank', abbr: 'DB' },
+    { name: 'Siemens', abbr: 'SI' },
+    { name: 'SAP', abbr: 'SAP' },
+    { name: 'Allianz', abbr: 'AZ' },
+    { name: 'BMW Group', abbr: 'BMW' },
+    { name: 'Bosch', abbr: 'RB' },
+    { name: 'Airbus', abbr: 'AIR' },
+    { name: 'Philips', abbr: 'PHG' },
+  ];
+
+  return (
+    <section className="section-dark py-16 border-t border-white/5" data-testid="trusted-by-section">
+      <div className="container-custom">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <p className="text-sm text-white/40 uppercase tracking-widest mb-8">
+            Trusted by leading enterprises
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+            {logos.map((logo, i) => (
+              <motion.div
+                key={logo.name}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className="group"
+              >
+                <div className="px-6 py-3 rounded-lg bg-white/5 border border-white/10 hover:border-[#D4A574]/30 transition-all duration-300 hover:bg-white/10">
+                  <span className="text-lg font-bold text-white/50 group-hover:text-white/80 transition-colors tracking-wider">
+                    {logo.abbr}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+// Testimonials Section (Social Proof - Executive Quotes)
+const TestimonialsSection = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  
+  const testimonials = [
+    {
+      quote: "Nuria Labs transformed our entire approach to AI governance. Within 12 weeks, we went from compliance uncertainty to complete EU AI Act readiness. The ROI exceeded our projections by 40%.",
+      author: "Dr. Sarah Chen",
+      role: "Chief Digital Officer",
+      company: "Global Financial Services Firm",
+      metric: "€2.4M saved in Year 1"
+    },
+    {
+      quote: "The Vault platform is exceptional. What used to take our team weeks of manual compliance work now happens in seconds. The automated audit trail alone has been invaluable for our regulators.",
+      author: "Marcus Weber",
+      role: "VP of AI Strategy",
+      company: "Fortune 500 Healthcare",
+      metric: "98% faster compliance checks"
+    },
+    {
+      quote: "As a CTO, I've seen many AI platforms promise the moon. Nuria Labs actually delivered. Their 12-layer approach covers every aspect of AI transformation we needed.",
+      author: "Jennifer Morrison",
+      role: "Chief Technology Officer",
+      company: "European Tech Scale-up",
+      metric: "100% audit pass rate"
+    }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % testimonials.length);
+    }, 8000);
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
+
+  return (
+    <section className="section-dark py-24 relative overflow-hidden" data-testid="testimonials-section">
+      {/* Background accent */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-radial from-[#D4A574]/10 to-transparent rounded-full blur-3xl" />
+      
+      <div className="container-custom relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-12"
+        >
+          <span className="inline-block px-4 py-1.5 rounded-full glass text-[#D4A574] text-sm font-medium mb-4">
+            Client Success
+          </span>
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
+            What Leaders Say
+          </h2>
+        </motion.div>
+
+        <div className="max-w-4xl mx-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIndex}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+              className="text-center"
+            >
+              {/* Quote */}
+              <div className="mb-8">
+                <svg className="w-12 h-12 mx-auto mb-6 text-[#D4A574]/40" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                </svg>
+                <p className="text-xl md:text-2xl text-white/90 leading-relaxed font-light italic">
+                  "{testimonials[activeIndex].quote}"
+                </p>
+              </div>
+
+              {/* Author */}
+              <div className="mb-6">
+                <p className="text-lg font-semibold text-white">
+                  {testimonials[activeIndex].author}
+                </p>
+                <p className="text-white/50">
+                  {testimonials[activeIndex].role}
+                </p>
+                <p className="text-white/40 text-sm">
+                  {testimonials[activeIndex].company}
+                </p>
+              </div>
+
+              {/* Metric Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4A574]/10 border border-[#D4A574]/20">
+                <TrendingUp className="w-4 h-4 text-[#D4A574]" />
+                <span className="text-[#D4A574] font-medium">
+                  {testimonials[activeIndex].metric}
+                </span>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Indicators */}
+          <div className="flex items-center justify-center gap-2 mt-10">
+            {testimonials.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveIndex(i)}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                  i === activeIndex 
+                    ? 'w-8 bg-[#D4A574]' 
+                    : 'bg-white/20 hover:bg-white/40'
+                }`}
+                data-testid={`testimonial-indicator-${i}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Floating CTA Button (Appears on scroll)
+const FloatingCTA = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsVisible(window.scrollY > 600);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {isVisible && (
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 20, scale: 0.9 }}
+          className="fixed bottom-6 right-6 z-50"
+        >
+          <button
+            onClick={() => document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })}
+            className="group flex items-center gap-3 bg-gradient-to-r from-[#D4A574] to-[#E8C4A0] text-black px-6 py-4 rounded-full font-semibold shadow-2xl hover:shadow-[0_0_30px_rgba(212,165,116,0.4)] transition-all duration-300"
+            data-testid="floating-cta"
+          >
+            <span>Get Started</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+// Section Divider (Gradient transition between sections)
+const SectionDivider = ({ from = 'dark', to = 'light' }) => {
+  const gradients = {
+    'dark-light': 'from-[#020204] to-white',
+    'light-dark': 'from-white to-[#020204]',
+    'dark-gray': 'from-[#020204] to-[#F9F9FB]',
+    'gray-dark': 'from-[#F9F9FB] to-[#020204]',
+    'light-gray': 'from-white to-[#F9F9FB]',
+    'gray-light': 'from-[#F9F9FB] to-white',
+  };
+  
+  return (
+    <div className={`h-24 bg-gradient-to-b ${gradients[`${from}-${to}`] || gradients['dark-light']}`} />
+  );
+};
+
 // The Vault Section (EMPHASIZED)
 const VaultSection = () => {
   const ref = useRef(null);
