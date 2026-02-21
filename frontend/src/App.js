@@ -1924,30 +1924,82 @@ const ContactSection = () => {
 // Footer
 const Footer = () => {
   return (
-    <footer className="section-dark py-12 border-t border-white/10" data-testid="footer">
+    <footer className="section-dark py-16 border-t border-white/10" data-testid="footer">
       <div className="container-custom">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4A574] to-[#8C6A42] flex items-center justify-center">
-              <Shield className="w-6 h-6 text-black" />
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          {/* Logo & Brand */}
+          <div className="md:col-span-1">
+            <div className="flex items-center gap-3 mb-4">
+              <NuriaLogo size={48} />
+              <div>
+                <div className="font-semibold text-lg">NURIA LABS</div>
+                <div className="text-sm text-white/40 accent-font">Architecture of Intent</div>
+              </div>
             </div>
-            <div>
-              <div className="font-semibold">NURIA LABS</div>
-              <div className="text-sm text-white/40 accent-font">Architecture of Intent</div>
-            </div>
+            <p className="text-white/50 text-sm leading-relaxed">
+              The All-In-One AI Solution for enterprise transformation, governance, and EU AI Act compliance.
+            </p>
           </div>
 
-          {/* Copyright */}
-          <div className="text-center text-white/40 text-sm">
-            © 2025 Nuria Labs. The All-In-One AI Solution.
-            <br />
+          {/* Platform */}
+          <div>
+            <h4 className="font-semibold mb-4 text-white">Platform</h4>
+            <ul className="space-y-2 text-white/50 text-sm">
+              <li><a href="#vault" className="hover:text-[#D4A574] transition-colors">The Vault™</a></li>
+              <li><a href="#solutions" className="hover:text-[#D4A574] transition-colors">12 Integrated Layers</a></li>
+              <li><a href="#compliance" className="hover:text-[#D4A574] transition-colors">Compliance Coverage</a></li>
+              <li><a href="#governance" className="hover:text-[#D4A574] transition-colors">Governance Framework</a></li>
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h4 className="font-semibold mb-4 text-white">Resources</h4>
+            <ul className="space-y-2 text-white/50 text-sm">
+              <li><a href="#academy" className="hover:text-[#D4A574] transition-colors">Academy</a></li>
+              <li><a href="#timeline" className="hover:text-[#D4A574] transition-colors">Regulatory Timeline</a></li>
+              <li><a href="#roi-calculator" className="hover:text-[#D4A574] transition-colors">ROI Calculator</a></li>
+              <li><a href="#pricing" className="hover:text-[#D4A574] transition-colors">Pricing</a></li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="font-semibold mb-4 text-white">Contact</h4>
+            <ul className="space-y-3 text-white/50 text-sm">
+              <li className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-[#D4A574] flex-shrink-0 mt-0.5" />
+                <span>Rue Honore Longtin 76<br />1090 Brussels, Belgium</span>
+              </li>
+              <li>
+                <a href="mailto:info@nurialabs.com" className="flex items-center gap-2 hover:text-[#D4A574] transition-colors">
+                  <Mail className="w-4 h-4 text-[#D4A574]" />
+                  info@nurialabs.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+32485264181" className="flex items-center gap-2 hover:text-[#D4A574] transition-colors">
+                  <Phone className="w-4 h-4 text-[#D4A574]" />
+                  +32 485 264 181
+                </a>
+              </li>
+              <li>
+                <a href="https://www.nurialabs.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#D4A574] transition-colors">
+                  <Globe className="w-4 h-4 text-[#D4A574]" />
+                  www.nurialabs.com
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="text-white/40 text-sm">
+            © 2025 Nuria Labs. All rights reserved.
+          </div>
+          <div className="flex items-center gap-6 text-white/40 text-sm">
             <span className="text-white/60">Safe • Compliant • R.O.I. Guaranteed</span>
-          </div>
-
-          {/* Social/Links placeholder */}
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-white/40">Brussels, Belgium 🇧🇪</span>
           </div>
         </div>
       </div>
