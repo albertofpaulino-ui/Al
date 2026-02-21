@@ -66,6 +66,134 @@ html {
   }
 }
 
+/* Premium Card Hover Effects - Apple/Revolut Style */
+.card-dark {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 165, 116, 0.05),
+    transparent
+  );
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.card-dark:hover::before {
+  left: 100%;
+}
+
+.card-light {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-light::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 165, 116, 0.08),
+    transparent
+  );
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.card-light:hover::before {
+  left: 100%;
+}
+
+/* Button Press Effect */
+.btn-gold:active,
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Enhanced Glass Effect with Glow */
+.glass {
+  position: relative;
+}
+
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 165, 116, 0.1),
+    transparent,
+    rgba(212, 165, 116, 0.05)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glass:hover::after {
+  opacity: 1;
+}
+
+/* Floating CTA Pulse */
+@keyframes cta-pulse {
+  0%, 100% {
+    box-shadow: 0 10px 40px rgba(212, 165, 116, 0.3);
+  }
+  50% {
+    box-shadow: 0 10px 60px rgba(212, 165, 116, 0.5);
+  }
+}
+
+/* Testimonial Quote Animation */
+@keyframes quote-fade {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Trusted By Logo Hover */
+.trusted-logo {
+  transition: all 0.3s ease;
+}
+
+.trusted-logo:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+
+/* Section Reveal Animation */
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Parallax effect */
 .parallax {
   transform-style: preserve-3d;
