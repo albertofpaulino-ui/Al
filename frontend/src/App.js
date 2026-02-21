@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { 
   Shield, Lock, Globe, Zap, Award, Users, Clock, TrendingUp, 
@@ -9,6 +9,231 @@ import {
   DollarSign, BarChart3
 } from 'lucide-react';
 import './App.css';
+
+// Premium Animated Canvas Background (Apple/Revolut Style)
+const AnimatedHeroBackground = () => {
+  const canvasRef = useRef(null);
+  const animationRef = useRef(null);
+  const particlesRef = useRef([]);
+  const mouseRef = useRef({ x: 0, y: 0 });
+
+  const initParticles = useCallback((canvas) => {
+    const particles = [];
+    const particleCount = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+    
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        radius: Math.random() * 2 + 1,
+        opacity: Math.random() * 0.5 + 0.2,
+        golden: Math.random() > 0.7, // 30% golden particles
+        pulsePhase: Math.random() * Math.PI * 2,
+      });
+    }
+    return particles;
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+      particlesRef.current = initParticles(canvas);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const handleMouseMove = (e) => {
+      mouseRef.current = { x: e.clientX, y: e.clientY };
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+
+    const animate = (time) => {
+      ctx.fillStyle = 'rgba(2, 2, 4, 0.1)';
+      ctx.fillRect(0, 0, width, height);
+
+      const particles = particlesRef.current;
+      const mouse = mouseRef.current;
+
+      // Update and draw particles
+      particles.forEach((p, i) => {
+        // Mouse interaction - subtle attraction
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 200 && dist > 0) {
+          const force = (200 - dist) / 200 * 0.02;
+          p.vx += (dx / dist) * force;
+          p.vy += (dy / dist) * force;
+        }
+
+        // Apply velocity with damping
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.99;
+        p.vy *= 0.99;
+
+        // Wrap around edges
+        if (p.x < 0) p.x = width;
+        if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height;
+        if (p.y > height) p.y = 0;
+
+        // Pulsing effect
+        const pulse = Math.sin(time * 0.001 + p.pulsePhase) * 0.3 + 0.7;
+
+        // Draw particle
+        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 3);
+        if (p.golden) {
+          gradient.addColorStop(0, `rgba(212, 165, 116, ${p.opacity * pulse})`);
+          gradient.addColorStop(0.5, `rgba(232, 196, 160, ${p.opacity * pulse * 0.5})`);
+          gradient.addColorStop(1, 'rgba(212, 165, 116, 0)');
+        } else {
+          gradient.addColorStop(0, `rgba(255, 255, 255, ${p.opacity * pulse * 0.8})`);
+          gradient.addColorStop(0.5, `rgba(255, 255, 255, ${p.opacity * pulse * 0.3})`);
+          gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        }
+        
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius * 3, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        // Draw connections between nearby particles
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx2 = p.x - p2.x;
+          const dy2 = p.y - p2.y;
+          const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+          
+          if (dist2 < 150) {
+            const opacity = (1 - dist2 / 150) * 0.15;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            if (p.golden || p2.golden) {
+              ctx.strokeStyle = `rgba(212, 165, 116, ${opacity})`;
+            } else {
+              ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.5})`;
+            }
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      });
+
+      // Draw flowing light beams (Apple-style)
+      const beamTime = time * 0.0003;
+      for (let i = 0; i < 3; i++) {
+        const beamX = (Math.sin(beamTime + i * 2) * 0.5 + 0.5) * width;
+        const gradient = ctx.createLinearGradient(beamX - 100, 0, beamX + 100, height);
+        gradient.addColorStop(0, 'rgba(212, 165, 116, 0)');
+        gradient.addColorStop(0.3, `rgba(212, 165, 116, ${0.03 + Math.sin(beamTime * 2 + i) * 0.02})`);
+        gradient.addColorStop(0.7, `rgba(212, 165, 116, ${0.03 + Math.sin(beamTime * 2 + i) * 0.02})`);
+        gradient.addColorStop(1, 'rgba(212, 165, 116, 0)');
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(beamX - 100, 0, 200, height);
+      }
+
+      animationRef.current = requestAnimationFrame(animate);
+    };
+
+    animate(0);
+
+    return () => {
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
+  }, [initParticles]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full"
+      style={{ background: 'linear-gradient(180deg, #020204 0%, #0a0a0c 50%, #020204 100%)' }}
+    />
+  );
+};
+
+// Floating Orbs Component (Revolut-style abstract shapes)
+const FloatingOrbs = () => {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {/* Large ambient orb - top right */}
+      <motion.div
+        animate={{
+          x: [0, 30, 0],
+          y: [0, -20, 0],
+          scale: [1, 1.1, 1],
+        }}
+        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, rgba(212,165,116,0.15) 0%, rgba(212,165,116,0.05) 40%, transparent 70%)',
+          filter: 'blur(40px)',
+        }}
+      />
+      
+      {/* Medium orb - bottom left */}
+      <motion.div
+        animate={{
+          x: [0, -20, 0],
+          y: [0, 30, 0],
+          scale: [1, 1.15, 1],
+        }}
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, rgba(212,165,116,0.12) 0%, rgba(140,106,66,0.05) 50%, transparent 70%)',
+          filter: 'blur(50px)',
+        }}
+      />
+
+      {/* Small accent orb - center */}
+      <motion.div
+        animate={{
+          x: [0, 50, 0],
+          y: [0, -40, 0],
+          opacity: [0.3, 0.6, 0.3],
+        }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        className="absolute top-1/3 left-1/2 w-[200px] h-[200px] rounded-full"
+        style={{
+          background: 'radial-gradient(circle, rgba(232,196,160,0.2) 0%, transparent 60%)',
+          filter: 'blur(30px)',
+        }}
+      />
+
+      {/* Subtle grid overlay */}
+      <div 
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(212,165,116,0.5) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(212,165,116,0.5) 1px, transparent 1px)
+          `,
+          backgroundSize: '100px 100px',
+        }}
+      />
+    </div>
+  );
+};
 
 // Animation Variants
 const fadeInUp = {
