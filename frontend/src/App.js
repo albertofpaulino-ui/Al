@@ -1875,9 +1875,9 @@ const ContactSection = () => {
               <div className="flex items-start gap-4 text-white/60">
                 <MapPin className="w-5 h-5 text-[#D4A574] flex-shrink-0 mt-1" />
                 <div>
-                  <p>Innovation Hub</p>
-                  <p>Tech District</p>
-                  <p>Brussels, Belgium 🇧🇪</p>
+                  <p>Rue Honore Longtin 76</p>
+                  <p>1090 Brussels</p>
+                  <p>Belgium 🇧🇪</p>
                 </div>
               </div>
             </div>
@@ -1885,14 +1885,18 @@ const ContactSection = () => {
             <div className="card-dark p-8">
               <h3 className="font-semibold text-xl mb-6">Get In Touch</h3>
               <div className="space-y-4">
-                <div className="flex items-center gap-4 text-white/60">
+                <a href="mailto:info@nurialabs.com" className="flex items-center gap-4 text-white/60 hover:text-[#D4A574] transition-colors">
                   <Mail className="w-5 h-5 text-[#D4A574]" />
                   <span>info@nurialabs.com</span>
-                </div>
-                <div className="flex items-center gap-4 text-white/60">
+                </a>
+                <a href="tel:+32485264181" className="flex items-center gap-4 text-white/60 hover:text-[#D4A574] transition-colors">
                   <Phone className="w-5 h-5 text-[#D4A574]" />
-                  <span>+32 (0)2 123 4567</span>
-                </div>
+                  <span>+32 485 264 181</span>
+                </a>
+                <a href="https://www.nurialabs.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-white/60 hover:text-[#D4A574] transition-colors">
+                  <Globe className="w-5 h-5 text-[#D4A574]" />
+                  <span>www.nurialabs.com</span>
+                </a>
                 <div className="flex items-center gap-4 text-white/60">
                   <Clock className="w-5 h-5 text-[#D4A574]" />
                   <div>
