@@ -105,11 +105,15 @@ Revamp NURIA LABS HTML website with modern look and feel inspired by Revolut (fi
 - Premium animated hero background
 - Social proof elements (Trusted By, Testimonials)
 - Floating CTA and micro-interactions
+- Hexagonal Mark logo implementation
+- Contact information update
+- LinkedIn & X social links
+- Backend contact form submission with MongoDB
 
 ### P1 (Future Enhancements)
-- Add actual form submission backend
-- Add loading states for form
-- Add success/error toast notifications
+- Email notification on form submission (SendGrid/Resend)
+- Admin dashboard for viewing inquiries
+- Add more social platforms (YouTube, Medium)
 
 ### P2 (Nice to Have)
 - Video testimonials
@@ -117,7 +121,7 @@ Revamp NURIA LABS HTML website with modern look and feel inspired by Revolut (fi
 - Live chat integration
 
 ## Next Tasks
-1. Backend form submission handler
+1. Email notification integration for contact form
 2. Analytics tracking (Google Analytics/Plausible)
 3. SEO meta tags optimization
 4. Schema.org structured data
