@@ -11,6 +11,13 @@ Revamp NURIA LABS HTML website with modern look and feel inspired by Revolut (fi
 - **Content**: All existing content preserved
 - **Hero Background**: Premium animated canvas with particles (Feb 21, 2026)
 - **Additional Enhancements**: Full design department treatment (Feb 21, 2026)
+- **Logo**: Hexagonal Mark - AI/Blockchain themed with stylized N (Feb 21, 2026)
+
+## Contact Information
+- **Address**: Rue Honore Longtin 76, 1090 Brussels, Belgium
+- **Email**: info@nurialabs.com
+- **Phone**: +32 485 264 181
+- **Website**: www.nurialabs.com
 
 ## Architecture
 - **Framework**: React 19 with Framer Motion for animations
