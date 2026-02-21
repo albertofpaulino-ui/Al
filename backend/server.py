@@ -1,12 +1,12 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
@@ -28,7 +28,7 @@ api_router = APIRouter(prefix="/api")
 
 # Define Models
 class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
@@ -36,6 +36,30 @@ class StatusCheck(BaseModel):
 
 class StatusCheckCreate(BaseModel):
     client_name: str
+
+# Contact Form Models
+class ContactFormCreate(BaseModel):
+    first_name: str = Field(..., min_length=1, max_length=100)
+    last_name: str = Field(..., min_length=1, max_length=100)
+    email: EmailStr
+    phone: Optional[str] = Field(None, max_length=30)
+    company: str = Field(..., min_length=1, max_length=200)
+    interest: str = Field(..., min_length=1)
+    message: Optional[str] = Field(None, max_length=2000)
+
+class ContactFormResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    first_name: str
+    last_name: str
+    email: str
+    phone: Optional[str] = None
+    company: str
+    interest: str
+    message: Optional[str] = None
+    status: str = "pending"
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
@@ -65,6 +89,54 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+# Contact Form Endpoints
+@api_router.post("/contact", response_model=ContactFormResponse)
+async def submit_contact_form(input: ContactFormCreate):
+    """
+    Submit a contact form inquiry.
+    Stores the inquiry in MongoDB and returns a confirmation.
+    """
+    try:
+        # Create the contact form response object
+        contact_obj = ContactFormResponse(
+            first_name=input.first_name,
+            last_name=input.last_name,
+            email=input.email,
+            phone=input.phone,
+            company=input.company,
+            interest=input.interest,
+            message=input.message
+        )
+        
+        # Convert to dict and serialize datetime for MongoDB
+        doc = contact_obj.model_dump()
+        doc['created_at'] = doc['created_at'].isoformat()
+        
+        # Store in MongoDB
+        await db.contact_inquiries.insert_one(doc)
+        
+        logger.info(f"New contact inquiry from {input.email} - {input.company}")
+        
+        return contact_obj
+        
+    except Exception as e:
+        logger.error(f"Error submitting contact form: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to submit contact form")
+
+@api_router.get("/contact", response_model=List[ContactFormResponse])
+async def get_contact_inquiries():
+    """
+    Retrieve all contact form inquiries (admin endpoint).
+    """
+    inquiries = await db.contact_inquiries.find({}, {"_id": 0}).to_list(1000)
+    
+    # Convert ISO string timestamps back to datetime objects
+    for inquiry in inquiries:
+        if isinstance(inquiry.get('created_at'), str):
+            inquiry['created_at'] = datetime.fromisoformat(inquiry['created_at'])
+    
+    return inquiries
 
 # Include the router in the main app
 app.include_router(api_router)
