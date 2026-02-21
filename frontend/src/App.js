@@ -235,6 +235,59 @@ const FloatingOrbs = () => {
   );
 };
 
+// Nuria Labs Hexagonal Mark Logo Component
+const NuriaLogo = ({ size = 32, className = "" }) => (
+  <svg 
+    width={size} 
+    height={size} 
+    viewBox="0 0 200 200" 
+    fill="none" 
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    {/* Outer hexagonal AI-inspired frame */}
+    <path 
+      d="M100 20L160 55V130L100 165L40 130V55L100 20Z" 
+      stroke="url(#gold-gradient)" 
+      strokeWidth="2" 
+      fill="none"
+      opacity="0.3"
+    />
+    
+    {/* Inner hexagon */}
+    <path 
+      d="M100 45L140 67.5V112.5L100 135L60 112.5V67.5L100 45Z" 
+      stroke="url(#gold-gradient)" 
+      strokeWidth="2.5" 
+      fill="none"
+    />
+    
+    {/* Stylized N letterform */}
+    <path 
+      d="M80 80V120M80 80L120 120M120 80V120" 
+      stroke="url(#gold-gradient)" 
+      strokeWidth="4" 
+      strokeLinecap="round" 
+      strokeLinejoin="round"
+    />
+    
+    {/* Blockchain dots */}
+    <circle cx="100" cy="55" r="3" fill="url(#gold-gradient)"/>
+    <circle cx="140" cy="77.5" r="3" fill="url(#gold-gradient)"/>
+    <circle cx="140" cy="122.5" r="3" fill="url(#gold-gradient)"/>
+    <circle cx="100" cy="145" r="3" fill="url(#gold-gradient)"/>
+    <circle cx="60" cy="122.5" r="3" fill="url(#gold-gradient)"/>
+    <circle cx="60" cy="77.5" r="3" fill="url(#gold-gradient)"/>
+    
+    <defs>
+      <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style={{ stopColor: '#d4a574', stopOpacity: 1 }} />
+        <stop offset="100%" style={{ stopColor: '#e8c4a0', stopOpacity: 1 }} />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
 // Animation Variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
