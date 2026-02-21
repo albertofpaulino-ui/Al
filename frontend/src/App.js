@@ -1762,11 +1762,51 @@ const ContactSection = () => {
     interest: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    alert('Thank you for your inquiry! We will respond within 24 hours.');
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch(`${API_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          first_name: formData.firstName,
+          last_name: formData.lastName,
+          email: formData.email,
+          phone: formData.phone || null,
+          company: formData.company,
+          interest: formData.interest,
+          message: formData.message || null,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to submit form');
+      }
+
+      setSubmitStatus('success');
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        company: '',
+        interest: '',
+        message: ''
+      });
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -1799,6 +1839,30 @@ const ContactSection = () => {
             onSubmit={handleSubmit}
             className="space-y-6"
           >
+            {/* Success Message */}
+            {submitStatus === 'success' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400 flex items-center gap-3"
+              >
+                <CheckCircle className="w-5 h-5 flex-shrink-0" />
+                <span>Thank you! We'll respond within 24 hours.</span>
+              </motion.div>
+            )}
+
+            {/* Error Message */}
+            {submitStatus === 'error' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 flex items-center gap-3"
+              >
+                <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+                <span>Something went wrong. Please try again.</span>
+              </motion.div>
+            )}
+
             <div className="grid grid-cols-2 gap-4">
               <input
                 type="text"
@@ -1807,6 +1871,7 @@ const ContactSection = () => {
                 value={formData.firstName}
                 onChange={(e) => setFormData({...formData, firstName: e.target.value})}
                 required
+                disabled={isSubmitting}
                 data-testid="contact-first-name"
               />
               <input
@@ -1816,6 +1881,7 @@ const ContactSection = () => {
                 value={formData.lastName}
                 onChange={(e) => setFormData({...formData, lastName: e.target.value})}
                 required
+                disabled={isSubmitting}
                 data-testid="contact-last-name"
               />
             </div>
@@ -1826,6 +1892,7 @@ const ContactSection = () => {
               value={formData.email}
               onChange={(e) => setFormData({...formData, email: e.target.value})}
               required
+              disabled={isSubmitting}
               data-testid="contact-email"
             />
             <input
