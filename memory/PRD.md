@@ -9,12 +9,14 @@ Revamp NURIA LABS HTML website with modern look and feel inspired by Revolut (fi
 - **Typography**: Designer's choice - selected Geist + Inter font pairing
 - **Emphasis**: The Vault™ section prominently featured
 - **Content**: All existing content preserved
+- **Hero Background**: Premium animated canvas with particles (Feb 21, 2026)
 
 ## Architecture
 - **Framework**: React 19 with Framer Motion for animations
 - **Styling**: Tailwind CSS with custom design system
 - **Type**: Single-page marketing website
 - **Build Tool**: Create React App with CRACO
+- **Hero Animation**: Custom WebGL-style canvas with particle system
 
 ## User Personas
 1. **C-Suite Executives** - Evaluating enterprise AI transformation
@@ -36,8 +38,11 @@ Revamp NURIA LABS HTML website with modern look and feel inspired by Revolut (fi
 - [x] Tiered pricing with highlighted Growth tier
 - [x] Case studies/Results section
 - [x] Responsive design with mobile navigation
+- [x] **Premium animated hero background** (NEW)
 
 ## What's Been Implemented (Feb 21, 2026)
+
+### Initial Revamp
 1. **Navigation** - Glass-morphism sticky navbar with smooth scrolling
 2. **Hero Section** - Dark theme, gold gradient text, animated background elements, key stats
 3. **The Vault™ Section** - Premium flagship product reveal with 3D-like vault visual, animated rings, global market coverage grid, capabilities grid
@@ -52,24 +57,34 @@ Revamp NURIA LABS HTML website with modern look and feel inspired by Revolut (fi
 12. **Contact Section** - Full form with contact info cards
 13. **Footer** - Brand logo and copyright
 
+### Animated Hero Enhancement (Feb 21, 2026)
+- **Interactive Particle System**: 80 particles with mouse attraction physics
+- **Golden Accent Particles**: 30% of particles use brand gold color
+- **Connection Lines**: Particles connect when within 150px proximity
+- **Flowing Light Beams**: 3 Apple-style ambient light sweeps
+- **Floating Gradient Orbs**: 3 Revolut-style large ambient orbs
+- **Vignette Effect**: Radial gradient for focal emphasis
+- **Performance**: ~17 FPS with complex particle calculations
+
 ## Design System
 - **Colors**: Gold (#D4A574, #E8C4A0, #8C6A42), Dark (#020204, #0E0E10), Light (#FFFFFF, #F9F9FB)
 - **Typography**: Geist (headings), Inter (body), Space Grotesk (accents)
 - **Components**: Glass cards, gold gradient buttons, dark/light cards
-- **Animations**: Framer Motion fade-up, scale, stagger
+- **Animations**: Framer Motion fade-up, scale, stagger + Canvas particle system
 
 ## Prioritized Backlog
 ### P0 (Done)
 - Complete website revamp with all sections
+- Premium animated hero background
 
 ### P1 (Future Enhancements)
 - Add actual form submission backend
 - Add loading states for form
 - Add success/error toast notifications
+- Optimize particle animation to 30+ FPS
 
 ### P2 (Nice to Have)
 - Add scroll-triggered parallax effects
-- Add video background option for hero
 - Add testimonials carousel
 - Add FAQ accordion section
 
