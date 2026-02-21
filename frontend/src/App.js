@@ -349,11 +349,9 @@ const Navigation = () => {
       >
         <div className="glass rounded-full px-4 md:px-6 py-3 flex items-center justify-between md:justify-start gap-4 md:gap-8">
           {/* Logo */}
-          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('#home'); }} className="flex items-center gap-2" data-testid="nav-logo">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4A574] to-[#8C6A42] flex items-center justify-center">
-              <Shield className="w-5 h-5 text-black" />
-            </div>
-            <span className="font-semibold text-white hidden sm:block">NURIA LABS</span>
+          <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('#home'); }} className="flex items-center gap-2.5" data-testid="nav-logo">
+            <NuriaLogo size={36} />
+            <span className="font-semibold text-white hidden sm:block tracking-wide">NURIA LABS</span>
           </a>
 
           {/* Desktop Nav Links */}
