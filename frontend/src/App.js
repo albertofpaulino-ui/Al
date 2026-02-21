@@ -378,12 +378,20 @@ const Navigation = () => {
 // Hero Section
 const HeroSection = () => {
   return (
-    <section id="home" className="section-dark min-h-screen relative overflow-hidden grid-bg" data-testid="hero-section">
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-radial from-[#D4A574]/20 to-transparent rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-gradient-radial from-[#D4A574]/10 to-transparent rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      </div>
+    <section id="home" className="section-dark min-h-screen relative overflow-hidden" data-testid="hero-section">
+      {/* Premium Animated Canvas Background */}
+      <AnimatedHeroBackground />
+      
+      {/* Floating Orbs Overlay */}
+      <FloatingOrbs />
+      
+      {/* Vignette Effect */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, transparent 0%, rgba(2,2,4,0.4) 70%, rgba(2,2,4,0.8) 100%)',
+        }}
+      />
 
       <div className="container-custom relative z-10 pt-32 pb-20 flex flex-col items-center justify-center min-h-screen text-center">
         <motion.div
