@@ -1901,6 +1901,7 @@ const ContactSection = () => {
               className="input-dark"
               value={formData.phone}
               onChange={(e) => setFormData({...formData, phone: e.target.value})}
+              disabled={isSubmitting}
               data-testid="contact-phone"
             />
             <input
@@ -1910,6 +1911,7 @@ const ContactSection = () => {
               value={formData.company}
               onChange={(e) => setFormData({...formData, company: e.target.value})}
               required
+              disabled={isSubmitting}
               data-testid="contact-company"
             />
             <select
@@ -1917,6 +1919,7 @@ const ContactSection = () => {
               value={formData.interest}
               onChange={(e) => setFormData({...formData, interest: e.target.value})}
               required
+              disabled={isSubmitting}
               data-testid="contact-interest"
             >
               <option value="">Primary Interest</option>
