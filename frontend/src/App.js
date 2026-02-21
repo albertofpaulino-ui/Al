@@ -1908,10 +1908,14 @@ function App() {
       
       {/* Navigation */}
       <Navigation />
+      
+      {/* Floating CTA */}
+      <FloatingCTA />
 
       {/* Main Content */}
       <main>
         <HeroSection />
+        <TrustedBySection />
         <VaultSection />
         <SolutionsSection />
         <ComplianceSection />
@@ -1920,6 +1924,7 @@ function App() {
         <AcademySection />
         <ROICalculatorSection />
         <PricingSection />
+        <TestimonialsSection />
         <ResultsSection />
         <ContactSection />
       </main>
