@@ -1,0 +1,181 @@
+{
+  "brand_identity": {
+    "name": "NURIA LABS",
+    "persona": "The Architect of Intelligence",
+    "tone": "Authoritative, Premium, Secure, Futuristic",
+    "aesthetic": "Fintech Dark Mode (Revolut) x Apple Product Minimalism"
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Geist, Inter, system-ui, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "accent": "Space Grotesk, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl lg:text-8xl tracking-tight font-semibold",
+      "h2": "text-4xl md:text-5xl tracking-tight font-medium",
+      "h3": "text-2xl md:text-3xl tracking-tight",
+      "body_lg": "text-lg md:text-xl leading-relaxed text-muted-foreground",
+      "body": "text-base leading-relaxed text-muted-foreground",
+      "caption": "text-sm tracking-wide uppercase text-muted-foreground/60"
+    }
+  },
+  "colors": {
+    "theme_mode": "hybrid",
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0A0A0B",
+        "foreground": "#FFFFFF"
+      },
+      "secondary": {
+        "DEFAULT": "#F2F2F4",
+        "foreground": "#0A0A0B"
+      },
+      "accent": {
+        "gold": "#D4A574",
+        "gold_light": "#E8C4A0",
+        "gold_dark": "#8C6A42",
+        "gradient": "linear-gradient(135deg, #F5E6CA 0%, #D4A574 50%, #8C6A42 100%)"
+      },
+      "background": {
+        "dark": "#020204",
+        "card_dark": "#0E0E10",
+        "light": "#FFFFFF",
+        "card_light": "#F9F9FB"
+      },
+      "functional": {
+        "success": "#34C759",
+        "warning": "#FF9F0A",
+        "error": "#FF3B30",
+        "info": "#007AFF"
+      }
+    }
+  },
+  "layout_strategy": {
+    "spacing": {
+      "section_padding": "py-24 md:py-32",
+      "container_padding": "px-6 md:px-12",
+      "element_gap": "gap-8 md:gap-12"
+    },
+    "grid_system": {
+      "bento_features": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[300px]",
+      "vault_hero": "flex flex-col items-center justify-center min-h-[90vh] relative overflow-hidden",
+      "standard_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-white text-black hover:bg-gray-200 rounded-full px-8 py-6 text-lg font-medium transition-all duration-300 hover:scale-105",
+      "secondary": "bg-white/10 text-white backdrop-blur-md border border-white/20 hover:bg-white/20 rounded-full px-8 py-6 text-lg font-medium transition-all",
+      "gold": "bg-gradient-to-r from-[#D4A574] to-[#E8C4A0] text-black font-bold rounded-full px-8 py-6 hover:shadow-[0_0_20px_rgba(212,165,116,0.4)] transition-all"
+    },
+    "cards": {
+      "dark": "bg-[#0E0E10] border border-white/10 rounded-2xl p-8 hover:border-[#D4A574]/50 transition-colors group relative overflow-hidden",
+      "light": "bg-white border border-gray-100 shadow-sm rounded-2xl p-8 hover:shadow-md transition-all",
+      "glass": "bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl"
+    },
+    "navigation": {
+      "style": "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] md:w-auto",
+      "container": "bg-black/50 backdrop-blur-2xl border border-white/10 rounded-full px-6 py-3 flex items-center gap-8 shadow-2xl"
+    },
+    "visual_enhancers": {
+      "tracing_beam": "absolute inset-0 border border-transparent mask-image-gradient",
+      "noise_overlay": "absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay",
+      "glow": "absolute -inset-4 bg-gradient-to-r from-[#D4A574]/20 to-transparent blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"
+    }
+  },
+  "sections": {
+    "hero": {
+      "theme": "dark",
+      "elements": [
+        "Large H1: 'The All-In-One AI Solution'",
+        "Subtext: 'Enterprise-grade transformation.'",
+        "Two buttons: 'Explore The Vault' (Gold) and 'Book Demo' (Secondary)",
+        "Background: Abstract dark 3D forms or flowing digital liquid (Video/Canvas)"
+      ]
+    },
+    "the_vault": {
+      "theme": "dark",
+      "emphasis": "MAXIMUM",
+      "style": "Apple Product Reveal",
+      "features": [
+        "Center stage: A glowing, metallic 3D cube or safe-like abstract object",
+        "Text: 'The Vault™ Global Markets'",
+        "Layout: Sticky scroll with parallax cards revealing features",
+        "Lighting: Cinematic spotlight effects"
+      ]
+    },
+    "solutions_grid": {
+      "theme": "light",
+      "layout": "Bento Grid (4x3)",
+      "style": "Clean, technical, icon-heavy. Hover reveals details."
+    },
+    "compliance": {
+      "theme": "dark",
+      "visual": "Interactive Map or Globe. 10 Jurisdictions highlighted in Gold.",
+      "style": "Data Visualization heavy"
+    },
+    "regulatory_timeline": {
+      "theme": "light",
+      "style": "Horizontal scroll or vertical timeline with connecting lines (Apple style)"
+    },
+    "governance": {
+      "theme": "light",
+      "style": "Split screen: Feature text left, UI Mockup right"
+    },
+    "academy": {
+      "theme": "dark",
+      "style": "Grid of course cards with progress bars and badges"
+    },
+    "roi_calculator": {
+      "theme": "light",
+      "component": "Shadcn Slider + Input",
+      "style": "Clean, functional, instant feedback"
+    },
+    "pricing": {
+      "theme": "dark",
+      "style": "Three cards. 'Growth' tier highlighted with Gold border and Glow."
+    },
+    "contact": {
+      "theme": "dark",
+      "style": "Minimal form with large input fields."
+    }
+  },
+  "assets": {
+    "image_search_queries": [
+      "abstract dark fluid digital art 4k",
+      "futuristic cyber security vault glowing 3d render",
+      "enterprise team meeting modern office glass",
+      "hightech server room blue lights",
+      "golden data particles network background",
+      "minimalist executive handshake silhouette",
+      "abstract globe network connection gold dots"
+    ],
+    "icons": "Lucide React (already installed)"
+  },
+  "motion": {
+    "library": "Framer Motion",
+    "scrolling": "Lenis (Smooth Scroll) - MANDATORY",
+    "principles": {
+      "hero_entrance": "Staggered fade-up (0.5s delay)",
+      "scroll_trigger": "Elements fade in and move up 20px when in view",
+      "hover": "Scale 1.02, lighten border, glow effect",
+      "vault_reveal": "Slow rotation or scale-up on scroll"
+    }
+  },
+  "instructions_to_main_agent": {
+    "1": "Install 'lenis' and 'framer-motion' immediately.",
+    "2": "Create a 'Layout' component that handles the Hybrid Theme (switching bg color based on section).",
+    "3": "Use 'lucide-react' for all icons.",
+    "4": "Ensure 'The Vault' section uses the 'gold' accent heavily but tastefully.",
+    "5": "Do not delete any content. Map every bullet point from the original problem to a section.",
+    "6": "Use the 'image_selector_tool' to fetch real images based on the queries provided."
+  },
+  "UNIVERSAL_GUIDELINES": [
+    "Use 2-3x more spacing than feels comfortable.",
+    "No generic gradients. Use noise textures.",
+    "Dark colors must not be muddy. Use #020204, not #000000.",
+    "Typography must be tight (tracking-tight) for headings.",
+    "Interactive elements must have hover states."
+  ]
+}
