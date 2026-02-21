@@ -1935,10 +1935,23 @@ const ContactSection = () => {
               className="input-dark min-h-[120px] resize-none"
               value={formData.message}
               onChange={(e) => setFormData({...formData, message: e.target.value})}
+              disabled={isSubmitting}
               data-testid="contact-message"
             />
-            <button type="submit" className="btn-gold w-full" data-testid="contact-submit">
-              Request Consultation
+            <button 
+              type="submit" 
+              className="btn-gold w-full flex items-center justify-center gap-2" 
+              disabled={isSubmitting}
+              data-testid="contact-submit"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                'Request Consultation'
+              )}
             </button>
             <p className="text-sm text-white/40 text-center">We'll respond within 24 hours</p>
           </motion.form>
