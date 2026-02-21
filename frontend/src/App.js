@@ -2083,6 +2083,33 @@ const Footer = () => {
                 </a>
               </li>
             </ul>
+
+            {/* Social Links */}
+            <div className="mt-6 pt-4 border-t border-white/10">
+              <p className="text-white/40 text-xs mb-3">Follow Us</p>
+              <div className="flex items-center gap-3">
+                <a 
+                  href="https://www.linkedin.com/company/nurialabs" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-[#D4A574] hover:border-[#D4A574]/30 transition-all"
+                  data-testid="social-linkedin"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="w-5 h-5" />
+                </a>
+                <a 
+                  href="https://x.com/nurialabs" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-[#D4A574] hover:border-[#D4A574]/30 transition-all"
+                  data-testid="social-x"
+                  aria-label="X (Twitter)"
+                >
+                  <XIcon className="w-5 h-5" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
