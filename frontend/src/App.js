@@ -1332,10 +1332,62 @@ const GovernanceSection = () => {
 
 // Academy Section
 const AcademySection = () => {
-  const programs = [
-    { title: 'AI Readiness Certified', price: '€249', renewal: '€99/year', duration: '4-week course', features: ['AI fundamentals', 'Readiness assessment frameworks', 'ROI justification', 'Digital badge', 'LinkedIn integration'] },
-    { title: 'AI Governance Professional', price: '€499', renewal: '€149/year', duration: '8-week advanced', features: ['Governance frameworks', 'Risk management', 'EU AI Act, HIPAA, GDPR', 'Audit procedures', 'Professional credential'], featured: true },
-    { title: 'AI Transformation Executive', price: '€799', renewal: '€249/year', duration: '12-week executive', features: ['C-suite strategy', 'Organizational design', 'Board oversight', 'Stakeholder communication', 'Executive credential'] }
+  const certifications = [
+    { 
+      icon: BookOpen,
+      title: 'AI Readiness Certified', 
+      price: '€249', 
+      renewal: '€99/year', 
+      duration: '4-week course', 
+      description: 'Perfect for leaders evaluating AI potential',
+      features: ['AI fundamentals', 'Readiness assessment frameworks', 'Organizational preparation', 'ROI justification', 'Digital badge', 'LinkedIn integration'] 
+    },
+    { 
+      icon: GraduationCap,
+      title: 'AI Governance Professional', 
+      price: '€499', 
+      renewal: '€149/year', 
+      duration: '8-week advanced', 
+      description: 'For governance and compliance professionals',
+      features: ['Governance frameworks', 'Risk management', 'EU AI Act, HIPAA, GDPR', 'Audit procedures', 'Board-level decisions', 'Professional credential'], 
+      featured: true 
+    },
+    { 
+      icon: Award,
+      title: 'AI Transformation Executive', 
+      price: '€799', 
+      renewal: '€249/year', 
+      duration: '12-week executive', 
+      description: 'For C-suite and board members',
+      features: ['C-suite strategy', 'Organizational design', 'Change management', 'Board oversight', 'Stakeholder communication', 'Executive credential'] 
+    }
+  ];
+
+  const additionalPrograms = [
+    {
+      icon: Target,
+      title: 'Academy Pass',
+      price: '€99/month',
+      altPrice: '€999/year (save €189)',
+      description: 'Unlimited access to ALL academy content',
+      features: ['All courses included', 'Monthly new content', 'Certification exams', 'Community access']
+    },
+    {
+      icon: Building2,
+      title: 'Academy Enterprise',
+      price: '€5K/year for 50 users',
+      altPrice: 'Additional users €100/each',
+      description: 'Perfect for organizations scaling AI skills',
+      features: ['Up to 50 users', 'Custom training paths', 'Admin dashboard', 'Performance tracking', 'Certification management']
+    },
+    {
+      icon: Layers,
+      title: '20+ Academy Modules',
+      price: 'Included',
+      altPrice: 'With any program',
+      description: 'Comprehensive AI curriculum',
+      features: ['Videos & interactive content', 'Quizzes & assessments', 'Downloadable resources', 'Industry-specific applications']
+    }
   ];
 
   return (
@@ -1355,23 +1407,24 @@ const AcademySection = () => {
             Nuria Labs Academy
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-xl text-white/50 max-w-3xl mx-auto">
-            20+ modules across 3 certification programs. Train your team. Build certified talent.
+            20+ modules across 3 certification programs. Train your team. Build certified talent. Create industry standards.
           </motion.p>
         </motion.div>
 
+        {/* Main Certifications */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12"
         >
-          {programs.map((program, index) => (
+          {certifications.map((program, index) => (
             <motion.div
               key={program.title}
               variants={fadeInUp}
               className={`card-dark p-8 relative ${program.featured ? 'border-[#D4A574] glow-gold' : ''}`}
-              data-testid={`academy-${index}`}
+              data-testid={`academy-cert-${index}`}
             >
               {program.featured && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#D4A574] text-black text-xs font-bold rounded-full">
@@ -1379,15 +1432,19 @@ const AcademySection = () => {
                 </div>
               )}
               <div className="text-center mb-6">
+                <div className="w-12 h-12 rounded-xl bg-[#D4A574]/10 flex items-center justify-center mx-auto mb-4">
+                  <program.icon className="w-6 h-6 text-[#D4A574]" />
+                </div>
                 <h3 className="font-semibold text-xl mb-2">{program.title}</h3>
                 <div className="text-3xl font-bold gold-text">{program.price}</div>
                 <div className="text-sm text-white/40">{program.renewal} renewal</div>
                 <div className="text-sm text-white/60 mt-2">{program.duration}</div>
+                <p className="text-xs text-white/40 mt-2">{program.description}</p>
               </div>
               <ul className="space-y-3">
                 {program.features.map((feature, i) => (
-                  <li key={i} className="flex items-center gap-2 text-white/70">
-                    <CheckCircle className="w-4 h-4 text-[#D4A574]" />
+                  <li key={i} className="flex items-center gap-2 text-white/70 text-sm">
+                    <CheckCircle className="w-4 h-4 text-[#D4A574] flex-shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -1401,6 +1458,44 @@ const AcademySection = () => {
           ))}
         </motion.div>
 
+        {/* Additional Programs */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={staggerContainer}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+        >
+          {additionalPrograms.map((program, index) => (
+            <motion.div
+              key={program.title}
+              variants={fadeInUp}
+              className="card-dark p-6 border-white/5"
+              data-testid={`academy-extra-${index}`}
+            >
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-[#D4A574]/10 flex items-center justify-center flex-shrink-0">
+                  <program.icon className="w-5 h-5 text-[#D4A574]" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-semibold text-lg mb-1">{program.title}</h4>
+                  <div className="text-[#D4A574] font-bold">{program.price}</div>
+                  <div className="text-xs text-white/40">{program.altPrice}</div>
+                  <p className="text-sm text-white/50 mt-2 mb-3">{program.description}</p>
+                  <ul className="space-y-1">
+                    {program.features.map((feature, i) => (
+                      <li key={i} className="flex items-center gap-2 text-white/60 text-xs">
+                        <CheckCircle className="w-3 h-3 text-[#D4A574]" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
         {/* Academy Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -1409,10 +1504,10 @@ const AcademySection = () => {
           className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-16 border-t border-white/10"
         >
           {[
-            { value: '20+', label: 'Modules' },
-            { value: '3', label: 'Certification Programs' },
-            { value: '100%', label: 'Self-paced' },
-            { value: '24/7', label: 'Access' }
+            { value: '20+', label: 'Modules covering all AI topics' },
+            { value: '3', label: 'Certification programs' },
+            { value: '100%', label: 'Self-paced learning' },
+            { value: '24/7', label: 'Access anytime, anywhere' }
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-3xl font-bold gold-text mb-1">{stat.value}</div>
