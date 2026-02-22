@@ -2143,7 +2143,7 @@ function App() {
       {/* Main Content */}
       <main>
         <HeroSection />
-        <TrustedBySection />
+        <TrustBadgesSection />
         <VaultSection />
         <SolutionsSection />
         <ComplianceSection />
