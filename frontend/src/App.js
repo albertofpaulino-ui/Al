@@ -563,21 +563,72 @@ const HeroSection = () => {
   );
 };
 
-// Trusted By Section (Social Proof - Enterprise Logos)
-const TrustedBySection = () => {
-  const logos = [
-    { name: 'Deutsche Bank', abbr: 'DB' },
-    { name: 'Siemens', abbr: 'SI' },
-    { name: 'SAP', abbr: 'SAP' },
-    { name: 'Allianz', abbr: 'AZ' },
-    { name: 'BMW Group', abbr: 'BMW' },
-    { name: 'Bosch', abbr: 'RB' },
-    { name: 'Airbus', abbr: 'AIR' },
-    { name: 'Philips', abbr: 'PHG' },
+// Trust Badges Section (Compliance & Security Certifications)
+const TrustBadgesSection = () => {
+  const badges = [
+    { 
+      name: 'GDPR Compliant', 
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      ),
+      desc: 'EU Data Protection'
+    },
+    { 
+      name: 'ISO 27001', 
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      ),
+      desc: 'Information Security'
+    },
+    { 
+      name: 'SOC 2 Type II', 
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0110 0v4" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      ),
+      desc: 'Security & Availability'
+    },
+    { 
+      name: 'EU AI Act Ready', 
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M2 17l10 5 10-5M2 12l10 5 10-5" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      ),
+      desc: 'Regulatory Compliance'
+    },
+    { 
+      name: 'HIPAA Compliant', 
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      ),
+      desc: 'Healthcare Data'
+    },
+    { 
+      name: '99.999% SLA', 
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8">
+          <path d="M22 11.08V12a10 10 0 11-5.93-9.14" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M22 4L12 14.01l-3-3" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      ),
+      desc: 'Uptime Guarantee'
+    },
   ];
 
   return (
-    <section className="section-dark py-16 border-t border-white/5" data-testid="trusted-by-section">
+    <section className="section-dark py-16 border-t border-white/5" data-testid="trust-badges-section">
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0 }}
@@ -586,21 +637,27 @@ const TrustedBySection = () => {
           className="text-center"
         >
           <p className="text-sm text-white/40 uppercase tracking-widest mb-8">
-            Trusted by leading enterprises
+            Enterprise-Grade Security & Compliance
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-            {logos.map((logo, i) => (
+          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8">
+            {badges.map((badge, i) => (
               <motion.div
-                key={logo.name}
+                key={badge.name}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
+                transition={{ delay: i * 0.08 }}
                 className="group"
               >
-                <div className="px-6 py-3 rounded-lg bg-white/5 border border-white/10 hover:border-[#D4A574]/30 transition-all duration-300 hover:bg-white/10">
-                  <span className="text-lg font-bold text-white/50 group-hover:text-white/80 transition-colors tracking-wider">
-                    {logo.abbr}
+                <div className="flex flex-col items-center gap-2 px-6 py-4 rounded-xl bg-white/5 border border-white/10 hover:border-[#D4A574]/40 transition-all duration-300 hover:bg-white/[0.08] min-w-[140px]">
+                  <div className="text-[#D4A574] group-hover:scale-110 transition-transform">
+                    {badge.icon}
+                  </div>
+                  <span className="text-sm font-semibold text-white/80 group-hover:text-white transition-colors">
+                    {badge.name}
+                  </span>
+                  <span className="text-xs text-white/40">
+                    {badge.desc}
                   </span>
                 </div>
               </motion.div>
