@@ -1841,15 +1841,15 @@ const PricingSection = () => {
           <div className="grid md:grid-cols-2 gap-12">
             <div>
               <span className="text-[#D4A574] text-sm font-medium">Premium + Custom</span>
-              <h3 className="text-3xl font-bold mt-2 mb-4">Enterprise Scale</h3>
-              <div className="space-y-4">
-                <div>
-                  <span className="text-2xl font-bold gold-text">€500K+</span>
-                  <span className="text-white/50 ml-2">Multi-department AI transformation</span>
+              <h3 className="text-3xl font-bold mt-2 mb-6">Enterprise Scale</h3>
+              <div className="space-y-6">
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-3xl font-bold gold-text">€500K+</span>
+                  <p className="text-white/70 mt-2">Multi-department AI transformation with complete organizational restructuring</p>
                 </div>
-                <div>
-                  <span className="text-2xl font-bold gold-text">€1M+</span>
-                  <span className="text-white/50 ml-2">Global enterprise AI ecosystem</span>
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-3xl font-bold gold-text">€1M+</span>
+                  <p className="text-white/70 mt-2">Global enterprise AI ecosystem spanning 50+ countries with dedicated research labs</p>
                 </div>
               </div>
             </div>
@@ -1857,14 +1857,14 @@ const PricingSection = () => {
               <p className="text-white/50 mb-4">Includes:</p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  'Dedicated C-suite advisory',
-                  'Custom R&D',
-                  'Global deployment',
-                  'Strategic partnership',
+                  'Dedicated C-suite advisory board',
+                  'Custom research & development',
+                  'Global deployment across regions',
+                  'Strategic partnership program',
                   '24/7 executive hotline',
                   'Proprietary IP & white-label',
-                  'Board-level governance',
-                  'Government relationships'
+                  'Board-level governance integration',
+                  'Government regulatory relationships'
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-2 text-white/70 text-sm">
                     <CheckCircle className="w-4 h-4 text-[#D4A574]" />
@@ -1874,7 +1874,7 @@ const PricingSection = () => {
               </ul>
               <button 
                 onClick={() => document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })}
-                className="btn-gold mt-6"
+                className="btn-gold mt-8"
               >
                 Contact Sales
               </button>
