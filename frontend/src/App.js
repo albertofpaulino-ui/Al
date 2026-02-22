@@ -1259,8 +1259,45 @@ const TimelineSection = () => {
           viewport={{ once: true }}
           className="text-center mt-16"
         >
+          {/* Global Critical Dates Summary */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            <div className="card-light p-4 text-center">
+              <p className="text-sm font-semibold text-black mb-2">Q4 2024 (NOW)</p>
+              <ul className="text-xs text-black/60 space-y-1">
+                <li>🇪🇺 EU AI Act Prohibited</li>
+                <li>🇸🇬 Singapore Framework Live</li>
+                <li>🇨🇳 China Generative AI Rules</li>
+                <li>🇮🇳 India IT Rules Active</li>
+              </ul>
+            </div>
+            <div className="card-light p-4 text-center">
+              <p className="text-sm font-semibold text-black mb-2">Q2 2025 (3 months)</p>
+              <ul className="text-xs text-black/60 space-y-1">
+                <li>🇪🇺 EU High-Risk Deadline</li>
+                <li>🇨🇦 Canada AIDA Rolling Out</li>
+                <li>🌍 Middle East Framework</li>
+              </ul>
+            </div>
+            <div className="card-light p-4 text-center">
+              <p className="text-sm font-semibold text-black mb-2">Q4 2025 (9 months)</p>
+              <ul className="text-xs text-black/60 space-y-1">
+                <li>🇬🇧 UK AI Bill Enforcement</li>
+                <li>🇺🇸 State Compliance Deadline</li>
+                <li>🌍 Middle East Enforcement</li>
+              </ul>
+            </div>
+            <div className="card-light p-4 text-center">
+              <p className="text-sm font-semibold text-black mb-2">2026+ (Ongoing)</p>
+              <ul className="text-xs text-black/60 space-y-1">
+                <li>🇧🇷 Brazil AI Law</li>
+                <li>🌐 Global Enforcement Escalates</li>
+                <li>✓ 10 Jurisdictions Covered</li>
+              </ul>
+            </div>
+          </div>
+          
           <p className="text-black/60 mb-6 max-w-2xl mx-auto">
-            Organizations that establish governance frameworks NOW will have competitive advantage across all 10 jurisdictions.
+            <strong>Global operations require multi-jurisdictional compliance.</strong> Organizations that establish governance frameworks NOW will have competitive advantage across EU, UK, US, Canada, Singapore, China, India, Middle East, and Brazil.
           </p>
           <button 
             onClick={() => document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })}
